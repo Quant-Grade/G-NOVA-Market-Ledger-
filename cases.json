@@ -1,0 +1,111 @@
+[
+  {
+    "title": "Completed",
+    "expected": "Matched",
+    "input": {
+      "events": [
+        "cross",
+        "retest",
+        "hold",
+        "hold",
+        "hold",
+        "target"
+      ],
+      "closed": true
+    }
+  },
+  {
+    "title": "Early target",
+    "expected": "Target too early",
+    "input": {
+      "events": [
+        "cross",
+        "target",
+        "retest",
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "closed": true
+    }
+  },
+  {
+    "title": "Open window",
+    "expected": "Pending",
+    "input": {
+      "events": [
+        "cross",
+        "retest",
+        "hold"
+      ],
+      "closed": false
+    }
+  },
+  {
+    "title": "Timeout",
+    "expected": "Partial",
+    "input": {
+      "events": [
+        "cross",
+        "retest",
+        "hold"
+      ],
+      "closed": true
+    }
+  },
+  {
+    "title": "Missing bar",
+    "expected": "Unscorable",
+    "input": {
+      "events": [
+        "cross",
+        "retest",
+        "missing",
+        "hold",
+        "hold",
+        "target"
+      ],
+      "closed": true
+    }
+  },
+  {
+    "title": "Invalidated",
+    "expected": "Contradicted",
+    "input": {
+      "events": [
+        "cross",
+        "retest",
+        "hold",
+        "invalidate",
+        "hold",
+        "target"
+      ],
+      "closed": true
+    }
+  },
+  {
+    "title": "No cross",
+    "expected": "No trigger",
+    "input": {
+      "events": [
+        "quiet"
+      ],
+      "closed": true
+    }
+  },
+  {
+    "title": "Broken hold",
+    "expected": "Sequence broken",
+    "input": {
+      "events": [
+        "cross",
+        "retest",
+        "hold",
+        "retest",
+        "hold",
+        "target"
+      ],
+      "closed": true
+    }
+  }
+]
