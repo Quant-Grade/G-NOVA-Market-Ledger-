@@ -8,13 +8,11 @@ I built this research ledger to keep a conditional claim attached to its origina
 
 ## Did the forecast exist before the event?
 
-A target can appear on the chart before the prerequisites complete. Letting a later setup claim that earlier event changes the experiment after the fact.
+The full replay stops on a premature target. A later retest cannot rescue it. A path that starts correctly and runs out of time gets a separate verdict.
 
-![Record → Observe → Compare → Disposition. Target reached. Setup came later. Reject early target.](docs/decision.svg)
+![A confirmed sequence matches. A premature target ends the case. An unfinished sequence at the deadline is partial.](docs/decision.svg)
 
-**Research ledger · synthetic event sequences.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-The ledger pairs an original conditional statement with a later observation. It retains the recording time, the latest eligible input, the trigger, the invalidation rule and the deadline. That makes a deceptively simple question answerable. Was the call already on record when the event occurred?
+The [short guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/forecast-ledger.md) uses “partial” for any target before confirmation. Here **Target too early** ends the case immediately. **Partial** means an unfinished sequence at expiry. The public cases use invented events. The actual research ledger stays private.
 
 ## An example where order changes the answer
 
@@ -35,9 +33,9 @@ The review distinguishes an observed match, a contradiction, a partial path and 
 
 The records group checkpoints by Eastern calendar date and preserve observation times in UTC. A daily reset and a session anchor can give different reference prices. A later reader needs the original definition. An incomplete tape sample cannot establish cumulative flow over a wider window.
 
-## Try the public edition
+## Try the same events in another order
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 8 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Completed — Matched](art/first.svg)
 
@@ -58,7 +56,7 @@ Start with the completed sequence and move the target earlier. Compare a window 
 
 The list is chronological and starts after the recorded forecast. Each event occupies a separate observation. This exercise scores a single predefined attempt.
 
-**Look closer.** Move the target earlier without changing the event vocabulary. Compare a partial path at the deadline with one that still has time left.
+Move the target earlier without changing the event vocabulary. Compare a partial path at the deadline with one that still has time left.
 
 ### Run locally
 
